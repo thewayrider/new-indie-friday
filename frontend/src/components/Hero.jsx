@@ -64,7 +64,7 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
             {latestRelease ? (
               <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
                 <div className="relative w-full max-w-[360px] sm:w-[320px] xl:w-[360px] flex-shrink-0 self-start">
-                  <span className="absolute -top-7 left-0 z-10 bg-cobalt text-white text-[9px] font-mono font-black uppercase tracking-[0.2em] px-2.5 py-1">
+                  <span className="absolute -top-7 left-0 z-10 bg-black text-white text-[9px] font-mono font-black uppercase tracking-[0.2em] px-2.5 py-1 border-l-2 border-cobalt">
                     Latest Release Pick
                   </span>
                   <Link
@@ -141,25 +141,25 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
             ) : null}
           </div>
 
-          {/* RIGHT OF TOP ROW: FEATURED ALBUM / ARTIST SPOTLIGHT (just over half the Latest Release image size) */}
-          <div className="xl:col-span-6 flex flex-col justify-center py-1">
-            <div className="flex flex-col sm:flex-row items-center gap-6 w-full">
+          {/* RIGHT OF TOP ROW: FEATURED ALBUM / ARTIST SPOTLIGHT (same size as Latest Release image) */}
+          <div className="xl:col-span-6 flex flex-col justify-start py-1">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 w-full">
+              <div className="relative w-full max-w-[360px] sm:w-[320px] xl:w-[360px] flex-shrink-0 self-start">
+              <span className="absolute -top-7 left-0 z-10 bg-black text-white text-[9px] font-mono font-black uppercase tracking-[0.2em] px-2.5 py-1 border-l-2 border-cobalt">
+                {designation}
+              </span>
               <Link
                 to={spotlightLink}
-                className="group relative w-full max-w-[270px] sm:w-[250px] xl:w-[270px] flex-shrink-0 overflow-hidden bg-gray-200 block"
+                className="group relative block w-full aspect-square overflow-hidden bg-gray-200 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
-                <span className="absolute top-3 left-3 z-10 bg-black text-white text-[9px] font-mono font-black uppercase tracking-[0.2em] px-2 py-1 border-l-2 border-cobalt">
-                  {designation}
-                </span>
-
                 {imageUrl ? (
                   <img
                     src={imageUrl}
                     alt={artistName}
-                    className="w-full aspect-[4/3] object-cover transition-opacity duration-200 group-hover:opacity-85"
+                    className="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-85"
                   />
                 ) : (
-                  <div className="w-full aspect-[4/3] bg-gray-300 flex items-center justify-center">
+                  <div className="w-full h-full bg-gray-300 flex items-center justify-center">
                     <span className="text-gray-400 text-[11px] font-mono uppercase tracking-widest">
                       Image coming soon
                     </span>
@@ -172,41 +172,47 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
                   </span>
                 </div>
               </Link>
+              </div>
 
-              <div className="flex-1 flex flex-col justify-center items-center sm:items-start text-center sm:text-left min-w-0 gap-2.5">
-                <div className="flex items-center gap-2 text-[10px] md:text-xs font-mono font-bold uppercase tracking-[0.2em] text-black/80">
-                  <img
-                    src="/headphones.png"
-                    alt="Headphones"
-                    aria-hidden="true"
-                    className="w-3.5 h-3.5 md:w-4 md:h-4 object-contain opacity-90 select-none"
-                  />
-                  <span>{designation}</span>
+              {/* Text column: label/title pinned to top edge of image, button follows the text */}
+              <div className="flex-1 self-stretch flex flex-col justify-start items-center md:items-start text-center md:text-left min-w-0 gap-6">
+                <div className="flex flex-col items-center md:items-start gap-3">
+                  <div className="flex items-center gap-2 text-[10px] md:text-xs font-mono font-bold uppercase tracking-[0.2em] text-black/80 leading-none">
+                    <img
+                      src="/headphones.png"
+                      alt="Headphones"
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 md:w-4 md:h-4 object-contain opacity-90 select-none"
+                    />
+                    <span>{designation}</span>
+                  </div>
+
+                  <Link to={spotlightLink} className="group/title">
+                    <h2 className="font-fraunces font-black text-2xl md:text-3xl tracking-tight leading-tight text-black group-hover/title:text-cobalt transition-colors">
+                      {artistName}
+                    </h2>
+                    {albumSubtitle && (
+                      <p className="font-mono text-xs md:text-sm font-semibold text-black/80 mt-3">
+                        {albumSubtitle}
+                      </p>
+                    )}
+                  </Link>
+
+                  <p className="font-mono text-xs md:text-sm text-gray-700 leading-relaxed line-clamp-6">
+                    {teaser}
+                  </p>
                 </div>
 
-                <h2 className="font-fraunces font-black text-2xl md:text-3xl tracking-tight leading-tight text-black">
-                  {artistName}
-                </h2>
-
-                {albumSubtitle && (
-                  <p className="font-mono text-xs md:text-sm font-semibold text-black/80">
-                    {albumSubtitle}
-                  </p>
-                )}
-
-                <p className="font-mono text-xs md:text-sm text-gray-700 leading-relaxed line-clamp-3">
-                  {teaser}
-                </p>
-
-                <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                {/* Button sits just below the text; date hangs below */}
+                <div className="relative flex flex-col items-center md:items-start">
                   <Link
                     to={spotlightLink}
-                    className="inline-block bg-black text-white text-[10px] font-black uppercase tracking-widest px-5 py-3 hover:bg-cobalt transition-all border border-black shadow-[3px_3px_0px_0px_#2563eb]"
+                    className="inline-block whitespace-nowrap bg-black text-white text-[10px] font-black uppercase tracking-widest px-5 py-3 hover:bg-cobalt transition-all border border-black shadow-[3px_3px_0px_0px_#2563eb]"
                   >
                     {buttonLabel} →
                   </Link>
                   {featuredDate && (
-                    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                    <span className="mt-2 md:mt-0 md:absolute md:top-full md:left-0 md:pt-2.5 text-[10px] font-mono text-gray-500 uppercase tracking-widest whitespace-nowrap">
                       {formatDate(featuredDate)}
                     </span>
                   )}

@@ -201,7 +201,7 @@ export default function Header() {
       </div>
 
       {/* CENTRE — Desktop Nav */}
-      <div className="hidden lg:flex items-center space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+      <div className="hidden lg:flex items-center space-x-8 lg:mr-8 min-[1400px]:space-x-10 min-[1400px]:mr-14 text-[11px] font-bold uppercase tracking-[0.2em]">
         <NavLink to="/" end className={navClass} onClick={handleHomeClick}>Home</NavLink>
         <NavLink to="/spotlight" className={navClass}>Spotlight</NavLink>
         <NavLink to="/new-releases" className={navClass}>New Releases</NavLink>
