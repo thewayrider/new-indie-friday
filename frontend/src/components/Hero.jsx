@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { DiscoveryStrip } from './Releases';
 
 function getSpotifyEmbedUrl(spotifyUrl) {
   if (!spotifyUrl) return null;
@@ -56,7 +57,7 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
 
   return (
     <section className="relative w-full bg-[#e8e2d9] border-b border-black/15">
-      <div className="w-full px-6 md:px-12 py-8 md:py-10 lg:min-h-[calc(100vh-125px)] flex flex-col justify-between gap-8">
+      <div className="w-full px-6 md:px-12 py-8 md:py-10 flex flex-col gap-10">
         {/* TOP ROW: FULL HERO WIDTH — LATEST RELEASE PICK (6 cols) + FEATURED SPOTLIGHT (6 cols) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* LEFT PROMINENCE: LATEST RELEASE PICK (same size as New Releases cards below) */}
@@ -223,8 +224,8 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
         </div>
 
         {/* BOTTOM ROW: WEEKLY SONG POOL / STANDOUT SONGS BOX + DOOBIE BROTHERS */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-8">
-          <div className="flex-1 flex justify-center">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-start justify-between gap-8 pt-8 border-t border-black/15">
+          <div className="flex-1 flex flex-col items-center gap-4">
             <div className="w-full max-w-[920px] min-h-[140px] border border-black/20 bg-[#e2dbd0]/45 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
               <div>
                 <span className="block text-[10px] font-mono font-black uppercase tracking-[0.22em] text-cobalt mb-1">
@@ -288,10 +289,13 @@ export default function Hero({ spotlightArtist, latestRelease = null, homePage =
                 </button>
               </div>
             </div>
+            <div className="w-full max-w-[920px]">
+              <DiscoveryStrip />
+            </div>
           </div>
 
           {/* RIGHT SIDE: DOOBIE BROTHERS ALBUM COVER + LINK (TOP) + QUOTE (BOTTOM) */}
-          <div className="lg:w-[340px] xl:w-[380px] flex-shrink-0 flex flex-col justify-end gap-5">
+          <div className="lg:w-[340px] xl:w-[380px] flex-shrink-0 flex flex-col justify-start gap-5 lg:pt-4">
             <div className="group/album relative flex items-center justify-start gap-5">
               <div className="relative w-[128px] h-[128px] flex-shrink-0">
                 <img

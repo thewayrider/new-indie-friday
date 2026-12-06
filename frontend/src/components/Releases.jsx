@@ -122,6 +122,55 @@ function ReleaseCard({ release }) {
   );
 }
 
+// Slim "New Music Discovery" process bar + How-it-works modal (rendered under the Song Pool box in Hero)
+export function DiscoveryStrip() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  return (
+    <>
+      <ExplainerModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      {/* Slim Editorial Process Bar */}
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-xs md:text-sm font-mono text-gray-800">
+        <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-center">
+          <span className="font-black text-black uppercase tracking-wider flex items-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" fill="currentColor" />
+              <circle cx="18" cy="16" r="3" fill="currentColor" />
+            </svg>
+            New Music Discovery:
+          </span>
+          <span className="flex items-center gap-1.5 font-bold text-gray-900">
+            <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+            Weekly Song Pool
+          </span>
+          <span className="text-black font-black">➔</span>
+          <span className="font-bold text-gray-900">Standout Songs</span>
+          <span className="text-black font-black">➔</span>
+          <span className="flex items-center gap-1.5 font-bold text-gray-900">
+            <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+            New Releases
+          </span>
+        </div>
+
+        <div className="flex justify-center">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="shrink-0 bg-transparent text-black text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 hover:bg-white hover:text-black transition-all border-2 border-black rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-y-[1px] hover:translate-x-[1px]"
+          >
+            How it works →
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 function BackToTopButton({ className = '' }) {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   return (
@@ -136,7 +185,6 @@ function BackToTopButton({ className = '' }) {
 }
 
 export default function Releases({ releases = [], alumniReleases = [] }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAlumniOpen, setIsAlumniOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -181,52 +229,11 @@ export default function Releases({ releases = [], alumniReleases = [] }) {
       {/* Inject JSON-LD */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <ExplainerModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Integrated Section Header & Curation Process */}
         <div className="flex flex-col gap-5 mb-8 pb-4 border-b-2 border-black">
-
-          {/* Slim Editorial Process Bar */}
-          <div className="relative flex flex-col md:flex-row items-center justify-center gap-3 text-xs md:text-sm font-mono text-gray-800 pb-4 border-b border-black/10">
-            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-center px-4 md:px-32">
-              <span className="font-black text-black uppercase tracking-wider flex items-center gap-1.5">
-                <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" fill="currentColor" />
-                  <circle cx="18" cy="16" r="3" fill="currentColor" />
-                </svg>
-                New Music Discovery:
-              </span>
-              <span className="flex items-center gap-1.5 font-bold text-gray-900">
-                <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                </svg>
-                Weekly Song Pool
-              </span>
-              <span className="text-black font-black">➔</span>
-              <span className="font-bold text-gray-900">Standout Songs</span>
-              <span className="text-black font-black">➔</span>
-              <span className="flex items-center gap-1.5 font-bold text-gray-900">
-                <svg className="w-3.5 h-3.5 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                </svg>
-                New Releases
-              </span>
-            </div>
-
-            <div className="md:absolute md:right-0 md:w-[300px] flex justify-center">
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="shrink-0 bg-transparent text-black text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 hover:bg-white hover:text-black transition-all border-2 border-black rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-y-[1px] hover:translate-x-[1px]"
-              >
-                How it works →
-              </button>
-            </div>
-          </div>
 
           {/* Main Title & Spotlight Alumni Row + Top Pair of Back-to-Top Buttons */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative">
