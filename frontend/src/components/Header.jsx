@@ -40,8 +40,8 @@ const CloseIcon = () => (
 
 const navClass = ({ isActive }) =>
   isActive
-    ? 'text-black border-b-2 border-cobalt pb-1 transition font-bold'
-    : 'text-gray-500 pb-1 hover:text-cobalt transition';
+    ? 'text-black border-b-2 border-cobalt pb-1 transition font-bold whitespace-nowrap'
+    : 'text-gray-500 pb-1 hover:text-cobalt transition whitespace-nowrap';
 
 const mobileNavClass = ({ isActive }) =>
   `block font-mono font-bold uppercase tracking-widest py-3 border-b border-white/10 transition-colors text-lg ${
@@ -165,10 +165,10 @@ export default function Header() {
   }, [searchOpen]);
 
   return (
-    <nav className="sticky top-0 z-[200] bg-[#e8e2d9] isolate py-5 md:py-6 px-6 md:px-12 flex justify-between items-center relative shadow-sm">
+    <nav className="sticky top-0 z-[200] bg-[#e8e2d9] isolate py-5 md:py-6 px-6 md:px-8 xl:px-12 flex justify-between items-center gap-4 xl:gap-8 relative shadow-sm">
 
       {/* LEFT — Hamburger + Wordmark */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 shrink-0">
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="lg:hidden flex items-center justify-center w-10 h-10 border border-black/70 hover:border-cobalt hover:bg-cobalt hover:text-white transition"
@@ -183,25 +183,25 @@ export default function Header() {
             <NavLink
               to="/"
               onClick={handleHomeClick}
-              className="text-black text-4xl md:text-6xl font-fraunces font-black tracking-tighter uppercase leading-none hover:text-black transition inline-flex items-center"
+              className="text-black text-3xl sm:text-4xl md:text-5xl lg:text-3xl xl:text-5xl 2xl:text-6xl font-fraunces font-black tracking-tighter uppercase leading-none hover:text-black transition inline-flex items-center whitespace-nowrap"
             >
               <span>New Indie Friday</span>
               <img 
                 src="/headphones.png" 
                 alt="Headphones" 
                 aria-hidden="true" 
-                className="inline-block w-[0.58em] h-[0.58em] md:w-[0.62em] md:h-[0.62em] ml-2 md:ml-3 align-middle opacity-95 select-none object-contain"
+                className="inline-block w-[0.58em] h-[0.58em] md:w-[0.62em] md:h-[0.62em] ml-2 md:ml-3 align-middle opacity-95 select-none object-contain shrink-0"
               />
             </NavLink>
           </div>
-          <span className="text-gray-800 text-[1px] md:text-[11px] font-mono tracking-[0.15em] md:tracking-[0.3em] mt-1.5 ml-[0.5ch]">
+          <span className="text-gray-800 text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] font-mono tracking-[0.12em] md:tracking-[0.22em] lg:tracking-[0.12em] xl:tracking-[0.22em] 2xl:tracking-[0.3em] mt-1.5 ml-[0.5ch] whitespace-nowrap">
             New Independent Music from Streamusique.com
           </span>
         </div>
       </div>
 
       {/* CENTRE — Desktop Nav */}
-      <div className="hidden lg:flex items-center space-x-8 lg:mr-8 min-[1400px]:space-x-10 min-[1400px]:mr-14 text-[11px] font-bold uppercase tracking-[0.2em]">
+      <div className="hidden lg:flex items-center gap-5 xl:gap-7 2xl:gap-10 text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.14em] xl:tracking-[0.2em] shrink-0">
         <NavLink to="/" end className={navClass} onClick={handleHomeClick}>Home</NavLink>
         <NavLink to="/spotlight" className={navClass}>Spotlight</NavLink>
         <NavLink to="/new-releases" className={navClass}>New Releases</NavLink>
@@ -211,7 +211,7 @@ export default function Header() {
       </div>
 
       {/* RIGHT — Song Search + Subscribe + Social */}
-      <div className="flex flex-col items-end gap-3">
+      <div className="flex flex-col items-end gap-3 shrink-0">
 
         {/* SONG SEARCH */}
         <div ref={searchRef} className="relative hidden lg:block w-full text-center">
