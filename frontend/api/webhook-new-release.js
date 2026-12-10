@@ -47,10 +47,19 @@ export default async function handler(req, res) {
     
     const htmlBody = `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9f9f9; padding: 40px 20px; text-align: center; border: 1px solid #eaeaea;">
-        <h2 style="margin-top: 0; font-size: 24px; color: #111; text-transform: uppercase; letter-spacing: 2px;">A New Indie Song Release!</h2>
-        <div style="background-color: #fff; padding: 30px; border: 2px solid #000; margin: 30px 0;">
+        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+          <tr>
+            <td valign="middle" style="padding-right: 10px;">
+              <img src="https://www.streamusique.com/headphones.png" alt="New Indie Friday" width="28" height="26" style="display: block; border: 0;" />
+            </td>
+            <td valign="middle">
+              <h2 style="margin: 0; font-size: 24px; color: #111; text-transform: uppercase; letter-spacing: 2px;">A New Indie Song Release!</h2>
+            </td>
+          </tr>
+        </table>
+        <div style="background-color: #e7e1d7; padding: 30px; border: 2px solid #000; margin: 30px 0;">
           <h3 style="font-size: 28px; margin: 0 0 10px 0; color: #000;">${release.songTitle}</h3>
-          <p style="font-size: 16px; color: #555; margin: 0 0 20px 0; letter-spacing: 1px;">by <strong style="color: #000;">${release.artistName}</strong></p>
+          <p style="font-size: 16px; color: #333; margin: 0 0 20px 0; letter-spacing: 1px;">by <strong style="color: #000;">${release.artistName}</strong></p>
           <a href="${releaseUrl}" style="display: inline-block; background-color: #000; color: #fff; padding: 15px 30px; text-decoration: none; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; border: 1px solid #000;">Listen to the Music</a>
         </div>
         <p style="font-size: 12px; color: #888; margin-top: 30px;">
