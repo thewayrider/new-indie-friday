@@ -31,7 +31,20 @@ export async function loader() {
       "slug": slug.current,
       subsequentReleases
     },
-    "releases": *[_type == "release"] | order(orderRank asc)[0...12]{
+    "latestRelease": *[_type == "release"] | order(_createdAt desc)[0]{
+      _id,
+      songTitle,
+      artistName,
+      releaseType,
+      albumOrEpName,
+      genre,
+      musicPlatform,
+      spotifyUrl,
+      releaseDate,
+      "slug": slug.current,
+      "albumArtUrl": albumArt.asset->url
+    },
+    "releases": *[_type == "release"] | order(releaseDate desc, orderRank asc)[0...12]{
       _id,
       songTitle,
       artistName,
@@ -80,6 +93,7 @@ export async function loader() {
 
   return {
     spotlightArtist: res.spotlightArtist || null,
+    latestRelease: res.latestRelease || res.releases?.[0] || null,
     releases: res.releases || [],
     homePage: res.homePage || null,
     alumniReleases,
@@ -87,7 +101,7 @@ export async function loader() {
 }
 
 export default function Home() {
-  const { spotlightArtist, releases, homePage, alumniReleases } = useLoaderData();
+  const { spotlightArtist, latestRelease, releases, homePage, alumniReleases } = useLoaderData();
   return (
     <>
       <div className="sr-only">
@@ -98,7 +112,7 @@ export default function Home() {
       </div>
       <Hero
         spotlightArtist={spotlightArtist}
-        latestRelease={releases[0] || null}
+        latestRelease={latestRelease}
         homePage={homePage}
         isLoading={false}
       />

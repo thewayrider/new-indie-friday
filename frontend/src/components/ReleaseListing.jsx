@@ -10,7 +10,7 @@ export function buildQuery(page) {
   const start = (page - 1) * RELEASES_PER_PAGE;
   const end = start + RELEASES_PER_PAGE;
   return `{
-    "releases": *[_type == "release"] | order(orderRank asc)[${start}...${end}]{
+    "releases": *[_type == "release"] | order(releaseDate desc, orderRank asc)[${start}...${end}]{
       _id,
       songTitle,
       artistName,

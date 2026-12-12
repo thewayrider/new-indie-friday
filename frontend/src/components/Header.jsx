@@ -122,7 +122,7 @@ export default function Header() {
         `*[_type == "release" && (
           songTitle match $q ||
           artistName match $q
-        )] | order(orderRank asc)[0...8]{
+        )] | order(releaseDate desc, orderRank asc)[0...8]{
           _id,
           songTitle,
           artistName,

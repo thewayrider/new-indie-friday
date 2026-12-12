@@ -21,7 +21,7 @@ async function sanityQuery(query) {
 
 async function main() {
   const releases = await sanityQuery(`
-    *[_type == "release"] | order(orderRank asc)[0...30]{
+    *[_type == "release"] | order(_createdAt desc)[0...30]{
       _id,
       songTitle,
       artistName,
