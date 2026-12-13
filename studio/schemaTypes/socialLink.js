@@ -22,6 +22,7 @@ export default {
           { title: 'Spotify', value: 'spotify' },
           { title: 'Apple Music', value: 'appleMusic' },
           { title: 'Deezer', value: 'deezer' },
+          { title: 'The Note', value: 'theNote' },
         ],
       },
       validation: (Rule) => Rule.required(),
@@ -54,6 +55,7 @@ export default {
         appleMusic: 'Apple Music',
         applemusic: 'Apple Music',
         deezer: 'Deezer',
+        theNote: 'The Note',
       }
       return {
         title: title ? titles[title] : 'Social Link',

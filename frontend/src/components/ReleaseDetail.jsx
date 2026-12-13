@@ -103,6 +103,7 @@ const SOURCE_DEFAULT_URLS = {
   'Roots Online NZ': 'https://rootsmusic.co.nz',
   'Spotify': 'https://open.spotify.com',
   'Spotify New Music Friday': 'https://open.spotify.com',
+  'The Note': 'https://www.thenote.com.au',
   'Triple J': 'https://www.abc.net.au/triplej',
   'Triple J Unearthed': 'https://www.abc.net.au/triplejunearthed',
   'YouTube': 'https://www.youtube.com',
@@ -401,6 +402,7 @@ export default function ReleaseDetail() {
                       appleMusic: 'Apple Music',
                       applemusic: 'Apple Music',
                       deezer: 'Deezer',
+                      theNote: 'The Note',
                     };
                     return (
                       <a

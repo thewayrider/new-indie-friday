@@ -49,6 +49,7 @@ export function Layout({ children }) {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#e8e2d9" />
+        <meta name="p:domain_verify" content="65a12d52ec8214a60acac51810b8dc24" />
         <Meta />
         <Links />
         {/* Google Analytics (GA4) */}

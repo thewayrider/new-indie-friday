@@ -171,6 +171,7 @@ export default {
           { title: 'Rolling Stone AU', value: 'Rolling Stone AU' },
           { title: 'Roots Online NZ', value: 'Roots Online NZ' },
           { title: 'Spotify New Music Friday', value: 'Spotify' },
+          { title: 'The Note', value: 'The Note' },
           { title: 'Triple J', value: 'Triple J' },
           { title: 'Triple J Unearthed', value: 'Triple J Unearthed' },
           { title: 'YouTube', value: 'YouTube' },
